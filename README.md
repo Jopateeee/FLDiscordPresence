@@ -1,33 +1,33 @@
 # FL Discord Presence
 
-Plugin VST3 que mostra no Discord (Rich Presence) o nome do projeto, o tempo
-trabalhado, o BPM e outras estatísticas do FL Studio — lidas direto do `.flp`.
+A VST3 plugin that shows your FL Studio project on Discord (Rich Presence):
+project name, time worked, BPM and other stats — read straight from the `.flp`.
 
-![Status](https://img.shields.io/badge/plataforma-Windows-blue)
-![Licença](https://img.shields.io/badge/licença-MIT-green)
+![Status](https://img.shields.io/badge/platform-Windows-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-## Instalação
+## Installation
 
-**Opção simples:** baixe o instalador `.exe` na [página de Releases](../../releases)
-deste repositório e rode com permissão de administrador.
+**Easy way:** download the `.exe` installer from the [Releases page](../../releases)
+of this repository and run it as administrator.
 
-**Compilando você mesmo:** veja o [LEIA-ME.md](LEIA-ME.md).
+**Building it yourself:** see [LEIA-ME.md](LEIA-ME.md) (in Portuguese).
 
-## Funcionalidades
+## Features
 
-- Nome do projeto (com autor, se preenchido), BPM, tempo total, canais,
-  patterns, plugins, notas, clips e faixas — lidos do `.flp`, mesmo dentro de um `.zip`.
-- Status: Produzindo, Ouvindo o projeto, Mixando ou AFK.
-- Modo privado, para esconder o nome do projeto.
-- 5 idiomas: inglês (padrão), português, espanhol, russo e japonês.
-- Busca automática do arquivo do projeto, com opção manual.
+- Project name (with author, if filled in), BPM, total time, channels,
+  patterns, plugins, notes, clips and tracks — read from the `.flp`, even inside a `.zip`.
+- Status: Producing, Listening, Mixing or AFK.
+- Private mode, to hide the project name.
+- 5 languages: English (default), Portuguese, Spanish, Russian and Japanese.
+- Automatic search for the project file, with a manual fallback.
 
-## Como funciona
+## How it works
 
-O FL Studio não entrega essas informações a um plugin VST diretamente. O
-plugin lê o título da janela do FL e o conteúdo do próprio `.flp` (formato não
-documentado oficialmente; ver `src/Flp.h`).
+FL Studio doesn't hand this information to a VST plugin directly. The plugin
+reads the FL window title and the contents of the `.flp` itself (an
+undocumented format; see `src/Flp.h`).
 
-## Licença
+## License
 
-MIT — veja [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).
