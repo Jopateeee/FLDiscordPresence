@@ -1,0 +1,10 @@
+# Gerado ao compilar (compilar.bat) — não faz parte do código-fonte.
+build/
+
+# Gerado ao compilar o instalador (installer.iss).
+saida/
+
+# Arquivos do Windows/editor que não interessam ao projeto.
+*.user
+.vs/
+Thumbs.db
