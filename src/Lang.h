@@ -13,11 +13,14 @@ enum Key
     // itens do Discord (mesma ordem do enum Item do plugin)
     bpm, status, projectTime, created, channels, patterns, plugins, notes, clips, tracks, version, author,
     // status de atividade
-    producing, listening, mixing, afk,
+    producing, listeningSong, listeningPattern, mixing, pianoRoll, channelRack, inBrowser, inSettings,
+    usingPlugin, recording, rendering, afk,
     secretProject, unnamedProject,
-    // tela
+    // tela & nova UI
     tabId, tabShow, tabStatus, idHelp, openPortal, showId, hideId, saveId, privateMode, showOnDiscord,
     chooseFile, chooseTitle, activityNow, flWindow, activePanel,
+    choosePanel, pluginActive, pluginStandby, notConnected, connected, of12Shown, of12On,
+    liveChanges, discordIdTitle, statusSub, languageLabel,
     // mensagens
     needId, noDiscord, connecting, refused, published, otherCopy, noFile, readingFile, readError,
     keyCount
@@ -38,13 +41,21 @@ const char* const table[keyCount][count] = {
     { "Author in name", "Autor no nome", "Autor en el nombre", "Автор в названии", "名前に作者を表示" },
 
     { "Producing", "Produzindo", "Produciendo", "Пишет музыку", "制作中" },
-    { "Listening", "Ouvindo o projeto", "Escuchando", "Прослушивание", "再生中" },
+    { "Listening to Song", "Ouvindo Song", "Escuchando Song", "Слушает Song", "ソング再生中" },
+    { "Listening to Pattern", "Ouvindo Pattern", "Escuchando Pattern", "Слушает Pattern", "パターン再生中" },
     { "Mixing", "Mixando", "Mezclando", "Сведение", "ミキシング中" },
+    { "In Piano Roll", "No Piano Roll", "En Piano Roll", "В Piano Roll", "ピアノロール中" },
+    { "In Channel Rack", "No Channel Rack", "En Channel Rack", "В Channel Rack", "チャンネルラック中" },
+    { "In Browser", "No Browser", "En el Browser", "В браузере", "ブラウザー閲覧中" },
+    { "In Settings", "Em Ajustes", "En Ajustes", "В настройках", "設定中" },
+    { "Using", "Usando", "Usando", "Использует", "使用中:" },
+    { "Recording", "Gravando", "Grabando", "Запись", "録音中" },
+    { "Exporting", "Exportando", "Exportando", "Экспорт", "書き出し中" },
     { "AFK for", "AFK há", "AFK desde hace", "Отошёл:", "離席中" },
     { "Secret project", "Projeto secreto", "Proyecto secreto", "Секретный проект", "秘密のプロジェクト" },
     { "Untitled project", "Projeto sem nome", "Proyecto sin nombre", "Проект без названия", "無題のプロジェクト" },
 
-    { "Discord ID", "ID do Discord", "ID de Discord", "Discord ID", "Discord ID" },
+    { "Discord ID", "Discord ID", "Discord ID", "Discord ID", "Discord ID" },
     { "Display", "Exibição", "Mostrar", "Показ", "表示" },
     { "Status", "Status", "Estado", "Статус", "状態" },
     { "Create an application on the Discord Developer Portal, copy its Application ID and paste it below.",
@@ -58,7 +69,8 @@ const char* const table[keyCount][count] = {
     { "Save ID", "Salvar ID", "Guardar ID", "Сохранить ID", "IDを保存" },
     { "Private mode (hide project name)", "Modo privado (esconder o nome)", "Modo privado (ocultar el nombre)",
       "Приватный режим (скрыть название)", "プライベートモード（名前を隠す）" },
-    { "Show on Discord:", "Mostrar no Discord:", "Mostrar en Discord:", "Показывать в Discord:", "Discordに表示:" },
+    { "What shows on Discord", "O que aparece no Discord", "Qué se muestra en Discord",
+      "Что показывать в Discord", "Discordに表示する項目" },
     { "Choose file", "Escolher arquivo", "Elegir archivo", "Выбрать файл", "ファイルを選択" },
     { "Choose this project's .flp or .zip", "Escolha o .flp ou .zip deste projeto",
       "Elige el .flp o .zip de este proyecto", "Выберите .flp или .zip этого проекта",
@@ -66,6 +78,21 @@ const char* const table[keyCount][count] = {
     { "Activity now", "Atividade agora", "Actividad ahora", "Сейчас", "現在の状態" },
     { "FL window", "Janela do FL", "Ventana de FL", "Окно FL", "FLのウィンドウ" },
     { "Panel under mouse", "Painel sob o mouse", "Panel bajo el ratón", "Панель под мышью", "マウス下のパネル" },
+
+    { "Choose a panel", "Escolha um painel", "Elige un panel", "Выберите панель", "パネルを選択" },
+    { "Plugin active", "Plugin ativo", "Plugin activo", "Плагин активен", "プラグイン稼働中" },
+    { "Standby copy", "Em espera", "En espera", "В ожидании", "待機中" },
+    { "Not connected", "Desconectado", "Desconectado", "Не подключено", "未接続" },
+    { "Connected", "Conectado", "Conectado", "Подключено", "接続済み" },
+    { "of 12 shown", "de 12 visíveis", "de 12 visibles", "из 12 видно", "個表示中" },
+    { "of 12 on", "de 12 ativos", "de 12 activos", "из 12 вкл.", "個オン" },
+    { "Changes apply on Discord right away.", "As alterações aplicam no Discord na hora.",
+      "Los cambios se aplican en Discord al instante.", "Изменения сразу применяются в Discord.",
+      "変更はすぐにDiscordに反映されます。" },
+    { "Application ID", "ID da Aplicação", "ID de Aplicación", "ID приложения", "アプリケーションID" },
+    { "Live status & project", "Status e projeto ao vivo", "Estado y proyecto en vivo",
+      "Статус и проект", "現在のステータスとプロジェクト" },
+    { "Language", "Idioma", "Idioma", "Язык", "言語" },
 
     { "Add your Discord ID in the first tab", "Coloque seu ID na primeira aba", "Añade tu ID en la primera pestaña",
       "Укажите ID на первой вкладке", "最初のタブでIDを入力してください" },

@@ -14,7 +14,7 @@ struct Stats
     bool valid = false;
     double createdDays = 0;     // dias desde 30/12/1899
     int64_t workSeconds = 0;
-    int patterns = 0, channels = 0, plugins = 0, notes = 0, clips = 0, tracks = 0;
+    int patterns = 0, channels = 0, plugins = 0, notes = 0, clips = 0, tracks = 0, totalBars = 0;
     std::u16string title, author;   // da janela de informações do projeto
 };
 
@@ -68,6 +68,14 @@ inline Stats parseEvents (const uint8_t* file, size_t size, size_t sizeOf172)
 
     std::set<uint32_t> usedTracks, patternIds;
     uint32_t arrangement = 0;
+    uint32_t maxTick = 0;
+    uint16_t ppq = 96;
+    if (size >= 14)
+    {
+        const uint16_t rawPpq = static_cast<uint16_t> (little (file + 12, 2));
+        if (rawPpq > 0 && rawPpq < 32768)
+            ppq = rawPpq;
+    }
     size_t at = 22;
 
     while (at < size)
@@ -119,6 +127,10 @@ inline Stats parseEvents (const uint8_t* file, size_t size, size_t sizeOf172)
                 {
                     ++stats.clips;
                     usedTracks.insert ((arrangement << 16) | little (data + clip + 12, 2));
+                    const uint32_t startTick = little (data + clip, 4);
+                    const uint32_t durTicks  = little (data + clip + 8, 4);
+                    if (startTick < 100000000u && durTicks < 100000000u)
+                        maxTick = (std::max) (maxTick, startTick + durTicks);
                 }
         }
         else if (id == 237 && length >= 16)   // data de criação e tempo de trabalho
@@ -138,6 +150,11 @@ inline Stats parseEvents (const uint8_t* file, size_t size, size_t sizeOf172)
 
     stats.tracks = static_cast<int> (usedTracks.size());
     stats.patterns = static_cast<int> (patternIds.size());
+    if (maxTick > 0 && ppq > 0)
+    {
+        const uint32_t ticksPerBar = static_cast<uint32_t> (ppq) * 4u;
+        stats.totalBars = static_cast<int> ((maxTick + ticksPerBar - 1u) / ticksPerBar);
+    }
     stats.valid = true;
     return stats;
 }
