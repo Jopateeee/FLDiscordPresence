@@ -12,14 +12,14 @@ Instale o **Visual Studio Community** (visualstudio.microsoft.com) e marque
 
 ## 3. Compilar
 1. Extraia o zip numa pasta curta, por exemplo `C:\dev\DiscordPresence`.
-2. Dê dois cliques em `compilar.bat`. A primeira vez baixa o JUCE e demora.
+2. Dê dois cliques em `compilar.bat` (ele detecta o CMake do Visual Studio automaticamente via `vswhere.exe`). A primeira vez baixa o JUCE e demora alguns minutos.
 
 ## 4. Instalar no FL
 1. Feche o FL. Copie **a pasta inteira** `FL Discord Presence.vst3` de
    `build\DiscordPresence_artefacts\Release\VST3` para
    `C:\Program Files\Common Files\VST3`.
 2. No FL: **Options > Manage plugins > Find installed plugins**.
-3. Coloque o ****FL Discord Presence** num slot de efeito do Master.
+3. Coloque o **FL Discord Presence** num slot de efeito do Master (dica: salve no seu *Default Template* para carregar automaticamente nos próximos projetos).
 4. Cole o Application ID, clique em **Salvar ID**.
 5. No Discord, deixe ligado o compartilhamento de atividade nas configurações.
 
@@ -47,8 +47,10 @@ Para reaproveitar depois de uma atualização do plugin, só repita os passos 2 
 
 ## Idiomas e status
 - O idioma começa em inglês; troque no canto superior direito.
-- AFK: 2 minutos sem usar o FL (e sem tocar). Mixando: mouse sobre o mixer.
-
+- **Browser:** exibe em tempo real o nome e a extensão do sample ou preset selecionado/ouvido no Browser do FL (mesmo que as extensões estejam ocultas no Windows ou no FL).
+- **Exportando:** mostra o progresso da renderização ao vivo (porcentagem da barra de tarefas ou compassos atual/total).
+- **Mixando:** ativa quando o mouse está sobre o Mixer.
+- **AFK:** ativa após 2 minutos sem mexer no FL e sem áudio tocando.
 ## Se não funcionar
 - Nome não aparece: me mande o texto exato da barra de título do FL.
 - Deixe o plugin **sem** a opção de rodar "bridged", senão ele não enxerga a janela do FL.
